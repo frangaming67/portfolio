@@ -4,19 +4,22 @@ import { Shell } from "@/components/shell";
 import { pageMetadata } from "@/content/seo";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = pageMetadata({
-  lang: "en",
-  title: `${site.name} — ${site.motto}`,
-  description:
-    "Francisco Basigalup, Information Systems student in Argentina, open to SWE internships. Websites and apps with live demos, code, tests and honest status. Don't take my word for it. Run it.",
-  en: "/",
-  es: "/es/",
-});
+export const metadata: Metadata = {
+  title: { absolute: `${site.name}: software developer in Mendoza, open to internships` },
+  ...pageMetadata({
+    lang: "en",
+    title: `${site.name}: software developer in Mendoza`,
+    description:
+      "Information Systems student at Universidad Champagnat. Case studies of five web projects, three live online, with their code and 218 automated tests.",
+    en: "/",
+    es: "/es/",
+  }),
+};
 
 export default function Page() {
   return (
-    <Shell lang="en" altHref="/es/" home>
-      <Home lang="en" altHref="/es/" />
+    <Shell lang="en" altHref="/es/">
+      <Home lang="en" />
     </Shell>
   );
 }

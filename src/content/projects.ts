@@ -1,4 +1,4 @@
-import type { L, Project } from "./types";
+import type { Project } from "./types";
 
 /**
  * Every project on the site. Order here is the order on the page.
@@ -21,6 +21,10 @@ export const projects: Project[] = [
     tagline: {
       en: "A portfolio site for a filmmaker from Mendoza: 33 films that play the moment you point at them.",
       es: "El sitio de un realizador audiovisual de Mendoza: 33 trabajos que se reproducen apenas los señalás.",
+    },
+    summary: {
+      en: "A website for a filmmaker from Mendoza, built and published in one day. His 33 films stay in black and white until you point at one.",
+      es: "El sitio de un realizador de Mendoza, hecho y publicado en un día. Sus 33 trabajos quedan en blanco y negro hasta que señalás uno.",
     },
     problem: {
       en: "Franco Lorenzi films music videos, events, brand reels and DJ sets, and his work lived scattered across Instagram and YouTube. A filmmaker's site has to show moving pictures without making visitors wait, and video is the heaviest thing on the web: dozens of 4K files, some over 100 MB, which neither GitHub nor a static host will even accept.",
@@ -142,6 +146,10 @@ export const projects: Project[] = [
       en: "A 24/7 virtual receptionist that turns every patient question into a lead.",
       es: "Un recepcionista virtual 24/7 que convierte cada consulta en un posible paciente.",
     },
+    summary: {
+      en: "A virtual receptionist for dental clinics, in English and Spanish. It answers from one knowledge base, never quotes a price and passes 32 tests.",
+      es: "Un recepcionista virtual para clínicas dentales, en inglés y español. Responde desde una base de conocimiento, nunca da precios y pasa 32 tests.",
+    },
     problem: {
       en: "Small clinics lose patients every time a message arrives after hours or while the front desk is busy. And in healthcare, a careless chatbot is worse than none: it can invent prices, give medical advice or confirm appointments that don't exist.",
       es: "Los consultorios pierden pacientes cada vez que llega un mensaje fuera de horario o con la recepción ocupada. Y en salud, un chatbot descuidado es peor que nada: puede inventar precios, dar consejos médicos o confirmar turnos que no existen.",
@@ -256,6 +264,10 @@ export const projects: Project[] = [
       en: "A blockchain tourism marketplace where escrow pays the hotel, the agent and the platform the moment a trip is confirmed.",
       es: "Un marketplace turístico en blockchain donde el escrow le paga al hotel, al agente y a la plataforma apenas se confirma el viaje.",
     },
+    summary: {
+      en: "A tourism marketplace where a USDC escrow pays the hotel, the agent and the platform. Team of four; I wrote most of the web app and the API.",
+      es: "Un marketplace turístico donde un escrow en USDC le paga al hotel, al agente y a la plataforma. Equipo de cuatro; escribí la mayor parte de la app web y la API.",
+    },
     problem: {
       en: "Local tourism providers in Mendoza (hotels, wineries, adventure operators) sell through big booking platforms that keep a large commission and pay out weeks later. Independent agents who bring in customers have no transparent, immediate way to get paid.",
       es: "Los prestadores turísticos de Mendoza (hoteles, bodegas, turismo aventura) venden a través de grandes plataformas que se quedan con una comisión alta y liquidan semanas después. Los agentes independientes que traen clientes no tienen una forma transparente e inmediata de cobrar.",
@@ -340,6 +352,10 @@ export const projects: Project[] = [
     tagline: {
       en: "A talking math workspace for blind students: algebra, graphs and voice, fully offline.",
       es: "Matemática que habla, pensada para estudiantes ciegos: álgebra, gráficos y voz, todo sin conexión.",
+    },
+    summary: {
+      en: "A math workspace for blind students that speaks, turns graphs into sound and runs offline. I wrote the spec; 186 tests run in CI.",
+      es: "Matemática para estudiantes ciegos: habla, convierte gráficos en sonido y funciona sin conexión. Escribí la especificación; 186 tests corren en CI.",
     },
     problem: {
       en: "Scientific calculators, algebra systems and graphing apps are built to be looked at. Screen-reader support gets bolted on later, step-by-step solutions are visual-only, and graphs are effectively closed to blind users. A Spanish-speaking blind student has no single tool to dictate, hear, solve and explore math without a screen.",
@@ -452,6 +468,10 @@ export const projects: Project[] = [
     tagline: {
       en: "A web app that helps people discover Mendoza's local bands by genre.",
       es: "Una app web para descubrir las bandas locales de Mendoza por género.",
+    },
+    summary: {
+      en: "A directory of Mendoza's local bands by genre, in PHP and MySQL. Team of two; I built the first add-a-band flow and the Rock and Pop pages.",
+      es: "Un directorio de las bandas locales de Mendoza por género, en PHP y MySQL. Equipo de dos; hice la primera versión del alta de bandas y las páginas de Rock y Pop.",
     },
     problem: {
       en: "Independent bands from Mendoza, Argentina have no central place to be discovered. Their information is scattered across social media, and new artists have no simple way to ask to be listed.",
@@ -566,27 +586,30 @@ export const projects: Project[] = [
   },
 ];
 
-/** Headline numbers, each traceable to the projects above. */
-export const stats = {
-  repos: projects.length,
-  liveDemos: projects.filter((p) => p.demo).length,
-  // FrontDesk 32 + MathVoice 186
-  tests: 218,
-};
+/**
+ * Languages and tools, each with the projects that use it (from the stacks
+ * above). `icon` is a file in public/assets/icons, fetched by the taste-skill
+ * icons script; `wide` marks a wordmark that needs a wide tile.
+ */
+export type StackItem = { name: string; icon: string; wide?: boolean; where: string[] };
 
-/** Languages I've shipped code in, each with the projects that use it. */
-export const languages: { name: string; where: string[] }[] = [
-  { name: "TypeScript", where: ["FrontDesk AI", "OTC", "MathVoice"] },
-  { name: "JavaScript", where: ["Fran Lorenzi Films", "MzaBeats"] },
-  { name: "PHP", where: ["MzaBeats"] },
-  { name: "SQL", where: ["MzaBeats"] },
-  { name: "Java", where: ["Blackjack Java"] },
+export const languages: StackItem[] = [
+  { name: "TypeScript", icon: "typescript", where: ["FrontDesk AI", "OTC", "MathVoice"] },
+  { name: "JavaScript", icon: "javascript", where: ["Fran Lorenzi Films", "MzaBeats"] },
+  { name: "PHP and MySQL", icon: "php", wide: true, where: ["MzaBeats"] },
+  { name: "Java", icon: "java", where: ["Blackjack Java"] },
 ];
 
-export const tools = ["React", "Next.js", "HTML & CSS", "MariaDB / MySQL", "PostgreSQL + Supabase", "Vercel", "Cloudflare Pages"];
+export const tools: StackItem[] = [
+  { name: "React", icon: "react", where: ["FrontDesk AI", "MathVoice"] },
+  { name: "Next.js", icon: "nextjs", where: ["FrontDesk AI", "OTC"] },
+  { name: "Node.js", icon: "nodejs", where: ["Fran Lorenzi Films"] },
+  { name: "Tailwind CSS", icon: "tailwindcss", where: ["FrontDesk AI"] },
+  { name: "Vercel", icon: "vercel", where: ["FrontDesk AI"] },
+  { name: "Cloudflare", icon: "cloudflare", wide: true, where: ["Fran Lorenzi Films"] },
+  { name: "Docker", icon: "docker", where: ["MzaBeats"] },
+  { name: "Vitest and Playwright", icon: "vitest", where: ["MathVoice"] },
+];
 
-/** Automated tests per project, for the proof bar. Counts come from each repository. */
-export const testCounts = [
-  { project: "MathVoice", count: 186, note: { en: "unit, browser and offline tests, run in CI", es: "unitarios, de navegador y sin conexión, en CI" } },
-  { project: "FrontDesk AI", count: 32, note: { en: "conversation flow, guardrails and API", es: "flujo de conversación, límites y API" } },
-] satisfies { project: string; count: number; note: L }[];
+/** Project names to case-study slugs, for linking the stack rows. */
+export const slugByName: Record<string, string> = Object.fromEntries(projects.map((p) => [p.name, p.slug]));

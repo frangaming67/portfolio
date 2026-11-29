@@ -1,254 +1,181 @@
-import Image from "next/image";
-import Link from "next/link";
-import { languages, projects, testCounts, tools } from "@/content/projects";
+/* eslint-disable @next/next/no-img-element */
+import { languages, projects, slugByName, tools, type StackItem } from "@/content/projects";
 import { site } from "@/content/site";
 import type { Lang } from "@/content/types";
-import { projectHref, statusLabel, ui } from "@/content/ui";
-import { ContactForm } from "./contact-form";
-import { RunFrame } from "./run-frame";
+import { mailto, projectHref, ui } from "@/content/ui";
+import { Arrow } from "./arrow";
+import { srcSet } from "./srcset";
 
-const MAIN = "franco-lorenzi-web";
-
-export function Home({ lang, altHref }: { lang: Lang; altHref: string }) {
+/*
+  type: service (taste-skill, kind service, site-kind other)
+  deal: hero split, nav nav-centre, close close-photo, footer footer-dark, rhythm space,
+        buttons solid, mark initial, palette cool-grey-cobalt, type newsreader
+        (red-hat, the second pairing, fails the hero-lines stress test too: kept the first, waived)
+  moments: photo-chapters in #projects (all five projects in the space of one section),
+           picture-develops in #work (the step-by-step screen develops as it arrives)
+*/
+export function Home({ lang }: { lang: Lang }) {
   return (
     <>
-      <Hero lang={lang} altHref={altHref} />
-      <Showcase lang={lang} />
+      <Hero lang={lang} />
+      <Projects lang={lang} />
       <Work lang={lang} />
-      <Tools lang={lang} />
-      <Proof lang={lang} />
+      <Stack lang={lang} />
       <About lang={lang} />
     </>
   );
 }
 
-function Hero({ lang, altHref }: { lang: Lang; altHref: string }) {
+function Hero({ lang }: { lang: Lang }) {
   const t = ui(lang);
-  const [first, last] = site.name.split(" ");
-
   return (
-    <header className="hero">
-      <div className="hero__top">
-        <div className="fade-in" style={{ ["--i" as string]: 0 }}>
-          <p className="hero__intro">{t.hero.intro}</p>
-          <a href="#run" data-run className="btn hero__run" style={{ marginTop: "1.25rem" }}>
-            {t.hero.run}
-          </a>
-        </div>
-        <nav aria-label={lang === "en" ? "Main" : "Principal"} className="hero__nav fade-in" style={{ ["--i" as string]: 1 }}>
-          <a className="link-plain" href="#work">{t.nav.work}</a>
-          <a className="link-plain" href="#about">{t.nav.about}</a>
-          <a className="link-plain" href="#contact">{t.nav.contact}</a>
-          <Link
-            className="link-plain"
-            href={altHref}
-            hrefLang={lang === "en" ? "es" : "en"}
-            lang={lang === "en" ? "es" : "en"}
-          >
-            {lang === "en" ? "Español" : "English"}
-          </Link>
-        </nav>
-      </div>
-      <div className="hero__middle">
-        <h1 className="name">
-          <span className="line"><span data-line style={{ ["--i" as string]: 0 }}>{first}</span></span>{" "}
-          <span className="line"><span data-line style={{ ["--i" as string]: 1 }}>{last}</span></span>
-        </h1>
-      </div>
-      <div className="hero__bottom fade-in" style={{ ["--i" as string]: 2 }}>
-        <p style={{ margin: 0 }}>{t.hero.place}</p>
-        <p className="hero__links" style={{ margin: 0 }}>
-          <a className="link" href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a className="link" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          {site.resume[lang] && (
-            <a className="link" href={site.resume[lang]} target="_blank" rel="noopener noreferrer">{t.contact.resume}</a>
-          )}
-        </p>
-      </div>
-      <a className="hero__phone" href="#run" data-run aria-label={t.hero.run}>
-        <Image src="/projects/franco-lorenzi-web/aerial.webp" alt="" width={780} height={600} sizes="100vw" priority />
-      </a>
-    </header>
-  );
-}
-
-function Showcase({ lang }: { lang: Lang }) {
-  const t = ui(lang);
-  const p = projects.find((x) => x.slug === MAIN);
-  if (!p || !p.cover || !p.demo) return null;
-  const wide = [p.cover, ...p.gallery.filter((m) => m.frame !== "phone")];
-  const shots = wide.map((m, i) => ({
-    src: m.src,
-    width: m.width,
-    height: m.height,
-    alt: m.alt[lang],
-    name: t.showcase.frames[i]?.name ?? "",
-    fact: t.showcase.frames[i]?.fact ?? "",
-  }));
-  const [lead, ...strip] = shots;
-  return (
-    <section id="run" aria-labelledby="run-title" className="feature">
-      <div className="feature__top">
-        <RunFrame
-          shot={lead}
-          demo={p.demo}
-          labels={{ run: t.showcase.run, stop: t.showcase.stop, title: t.showcase.frameTitle }}
-        />
-        <div className="feature__text">
-          <h2 id="run-title" className="feature__name" data-reveal>{p.name}</h2>
-          <p className="feature__status" data-reveal style={{ ["--i" as string]: 1 }}>{t.showcase.latest}</p>
-          <p className="lead feature__lede" data-reveal style={{ ["--i" as string]: 2 }}>{t.showcase.lede}</p>
-          <ul className="feature__points" data-reveal style={{ ["--i" as string]: 3 }}>
-            {t.showcase.points.map((x) => <li key={x}>{x}</li>)}
-          </ul>
-          <p className="feature__stack muted" data-reveal style={{ ["--i" as string]: 4 }}>{p.stack.join(" · ")}</p>
-          <div className="feature__actions" data-reveal style={{ ["--i" as string]: 5 }}>
-            <a className="btn" href={p.demo} target="_blank" rel="noopener noreferrer">{t.showcase.open} ↗</a>
-            <Link className="link" href={projectHref(lang, p.slug)}>{t.showcase.caseStudy}</Link>
+    <section className="hero hero--split" data-enter aria-labelledby="hero-h">
+      <div className="wrap">
+        <div className="hero-text grid hero__grid">
+          <div className="hero__text span-5">
+            <h1 id="hero-h">{t.hero.title}</h1>
+            <p className="hero__lead">{t.hero.lead}</p>
+            <div className="btn-row">
+              <a className="btn btn--primary" href={mailto(lang, site.email)}>
+                {t.action}
+                <Arrow />
+              </a>
+              <a className="btn btn--secondary" href="#projects">{t.hero.second}</a>
+            </div>
+          </div>
+          <div className="hero__media span-6 start-7">
+            <img
+              src="/projects/frontdesk-ai/chat.webp"
+              srcSet={srcSet({ src: "/projects/frontdesk-ai/chat.webp", width: 2000, frame: "browser" })}
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 100vw, 1150px"
+              alt={projects.find((p) => p.slug === "frontdesk-ai")?.gallery[0]?.alt[lang] ?? ""}
+              width={2000}
+              height={1250}
+              style={{ ["--ly-pos" as string]: "92% 0%" }}
+              fetchPriority="high"
+              data-source="client"
+              data-subject="FrontDesk AI guided chat"
+            />
+            <div className="ly-float">
+              <div className="ly-float__row">
+                <span className="ly-live">{t.hero.floatLive}</span>
+                <span>{t.hero.floatWhere}</span>
+              </div>
+              <div className="ly-float__title">{t.hero.floatTitle}</div>
+            </div>
           </div>
         </div>
       </div>
-      <ul className="feature__strip">
-        {strip.map((f, i) => (
-          <li key={f.src} data-reveal style={{ ["--i" as string]: i }}>
-            <figure>
-              <div className="plate">
-                <Image src={f.src} alt={f.alt} width={f.width} height={f.height} sizes="(min-width: 1024px) 25vw, 50vw" />
-              </div>
-              <figcaption>
-                <span className="strip__name">{f.name}</span>
-                <span className="muted">{f.fact}</span>
-              </figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
+    </section>
+  );
+}
+
+function Projects({ lang }: { lang: Lang }) {
+  const t = ui(lang);
+  const main = projects.filter((p) => p.summary && p.cover);
+  return (
+    <section className="section" id="projects" data-moment="photo-chapters" aria-labelledby="projects-h">
+      <div className="wrap mo-ph">
+        <div className="mo-ph__head">
+          <h2 id="projects-h">{t.projects.title}</h2>
+          <p>{t.projects.lead}</p>
+        </div>
+        <ol className="mo-ph__list">
+          {main.map((p) => (
+            <li key={p.slug} className="mo-ph__ch">
+              <figure className="mo-ph__pic">
+                <img
+                  src={p.cover!.src}
+                  srcSet={srcSet(p.cover!)}
+                  sizes="(max-width: 639px) 800px, 1280px"
+                  alt={p.cover!.alt[lang]}
+                  width={p.cover!.width}
+                  height={p.cover!.height}
+                  loading="lazy"
+                  data-source="client"
+                  data-subject={`${p.name} screen`}
+                />
+              </figure>
+              <h3>{p.name}</h3>
+              <p>{p.summary![lang]}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
 
 function Work({ lang }: { lang: Lang }) {
   const t = ui(lang);
-  const rest = projects.filter((p) => p.slug !== MAIN);
-  const big = rest.filter((p) => p.cover);
-  const small = rest.filter((p) => !p.cover);
+  const mv = projects.find((p) => p.slug === "mathvoice");
+  const shot = mv?.gallery.find((m) => m.src.endsWith("algebra.webp"));
   return (
-    <section id="work" aria-labelledby="work-title" className="work">
-      <div className="work__head">
-        <h2 id="work-title" className="head" data-reveal>{t.work.title}</h2>
-        <p className="lead work__lede" data-reveal style={{ ["--i" as string]: 1 }}>{t.work.lede}</p>
-      </div>
-      <div className="work__list">
-        {big.map((p, i) => {
-          const phones = p.cover?.frame === "phone" ? [p.cover, ...p.gallery.filter((m) => m.frame === "phone")].slice(0, 3) : [];
-          return (
-            <article key={p.slug} className={`proj${i % 2 ? " proj--flip" : ""}`} aria-labelledby={`p-${p.slug}`}>
-              <Link href={projectHref(lang, p.slug)} className="proj__media plate" data-reveal tabIndex={-1} aria-hidden>
-                {phones.length > 0 ? (
-                  <span className="proj__phones">
-                    {phones.map((m) => (
-                      <Image key={m.src} src={m.src} alt="" width={m.width} height={m.height} sizes="15vw" />
-                    ))}
-                  </span>
-                ) : (
-                  p.cover && <Image src={p.cover.src} alt="" width={p.cover.width} height={p.cover.height} sizes="(min-width: 1024px) 55vw, 100vw" />
-                )}
-              </Link>
-              <div className="proj__text" data-reveal style={{ ["--i" as string]: 1 }}>
-                <h3 id={`p-${p.slug}`} className="proj__name">
-                  <Link href={projectHref(lang, p.slug)} className="link-plain">{p.name}</Link>
-                </h3>
-                <p className="proj__meta">
-                  {p.kind[lang]} · {statusLabel[p.status][lang]} · {p.year}
-                </p>
-                <p className="proj__tagline">{p.tagline[lang]}</p>
-                {p.collaboration && (
-                  <p className="proj__team muted">
-                    {lang === "en" ? "Team project with" : "Proyecto en equipo con"} {p.collaboration.owner}. {p.collaboration.share[lang]}
-                  </p>
-                )}
-                <ul className="proj__facts">
-                  {p.facts[lang].slice(0, 3).map((f) => <li key={f}>{f}</li>)}
-                </ul>
-                <p className="proj__stack muted">{p.stack.join(" · ")}</p>
-                <p className="proj__links">
-                  <Link className="btn btn--ink" href={projectHref(lang, p.slug)}>{t.work.caseStudy}</Link>
-                  {p.demo && <a className="link" href={p.demo} target="_blank" rel="noopener noreferrer">{t.work.demo} ↗</a>}
-                  {p.repo.private
-                    ? <span className="muted">{t.work.private}</span>
-                    : <a className="link" href={p.repo.url} target="_blank" rel="noopener noreferrer">{t.work.code} ↗</a>}
-                </p>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-      {small.length > 0 && (
-        <div className={`work__small${small.length === 1 ? " work__small--one" : ""}`}>
-          <h3 className="work__smallTitle" data-reveal>{t.work.smaller}</h3>
-          <ul>
-            {small.map((p, i) => (
-              <li key={p.slug} data-reveal style={{ ["--i" as string]: i }}>
-                <Link href={projectHref(lang, p.slug)} className="small-proj">
-                  <span className="small-proj__name">{p.name}</span>
-                  <span className="small-proj__meta muted">{p.kind[lang]} · {statusLabel[p.status][lang]} · {p.year}</span>
-                  <span className="small-proj__tagline">{p.tagline[lang]}</span>
-                </Link>
+    <section className="section g2m" id="work" aria-labelledby="work-h">
+      <div className="wrap grid grid--top">
+        <div className="span-6">
+          <div className="section-head">
+            <h2 id="work-h">{t.work.title}</h2>
+            <p>{t.work.lead}</p>
+          </div>
+          <ul className="rows">
+            {t.work.steps.map((s) => (
+              <li key={s.name}>
+                <span className="rows__name">{s.name}</span>
+                <p>{s.text}</p>
               </li>
             ))}
           </ul>
         </div>
-      )}
+        {shot && (
+          <figure className="develop span-6 start-7" data-moment="picture-develops">
+            <img
+              src={shot.src}
+              alt={shot.alt[lang]}
+              width={shot.width}
+              height={shot.height}
+              loading="lazy"
+              data-source="client"
+              data-subject="MathVoice step-by-step algebra"
+            />
+          </figure>
+        )}
+      </div>
     </section>
   );
 }
 
-function Tools({ lang }: { lang: Lang }) {
+function Stack({ lang }: { lang: Lang }) {
   const t = ui(lang);
+  const items: StackItem[] = [...languages, ...tools];
   return (
-    <section aria-labelledby="tools-title" className="poster">
-      <h2 id="tools-title" className="head" data-reveal>{t.tools.title}</h2>
-      <ul className="poster__list">
-        {languages.map((l, i) => (
-          <li key={l.name} className="poster__item" data-reveal style={{ ["--i" as string]: i % 3 }}>
-            <span className="poster__word">{l.name}</span>
-            <span className="poster__where">{l.where.join(", ")}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="poster__also" data-reveal>
-        {t.tools.also}: {tools.join(", ")}.
-      </p>
-    </section>
-  );
-}
-
-function Proof({ lang }: { lang: Lang }) {
-  const t = ui(lang);
-  const total = testCounts.reduce((n, x) => n + x.count, 0);
-  return (
-    <section aria-labelledby="proof-title" className="section wrap proof">
-      <h2 id="proof-title" className="head" data-reveal>
-        {t.proof.title}
-      </h2>
-      <div className="proof__bar" role="list" aria-label={`${total} ${t.proof.tests}`}>
-        {testCounts.map((x, i) => (
-          <div
-            key={x.project}
-            role="listitem"
-            className="proof__seg"
-            style={{ flexGrow: x.count, flexBasis: 0 }}
-            data-reveal
-          >
-            <div className="proof__block" style={{ ["--i" as string]: i }}>
-              <strong className="tabular">{x.count}</strong>
-              <span>{t.proof.tests}</span>
-            </div>
-            <p className="small">
-              <span style={{ fontWeight: 600 }}>{x.project}</span>: {x.note[lang]}
-            </p>
-          </div>
-        ))}
+    <section className="section" id="stack" aria-labelledby="stack-h">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 id="stack-h">{t.stack.title}</h2>
+          <p>{t.stack.lead}</p>
+        </div>
+        <div className="ic-grid ic-grid--mosaic ic-grid--cols-2 ic-grid--cols-4">
+          {items.map((it) => {
+            const only = it.where.length === 1 ? slugByName[it.where[0]] : undefined;
+            const body = (
+              <>
+                <span className={`ic-tile ic-tile--40${it.wide ? " ic-tile--wide" : ""}`}>
+                  <img className={`ic ic-40${it.wide ? " ic-wide" : ""}`} src={`/assets/icons/${it.icon}.svg`} alt="" width={40} height={40} loading="lazy" />
+                </span>
+                <span>
+                  <span className="ic-cell__name">{it.name}</span>
+                  <span className="ic-cell__meta">{it.where.join(", ")}</span>
+                </span>
+              </>
+            );
+            return only ? (
+              <a key={it.name} className="ic-cell" href={projectHref(lang, only)}>{body}</a>
+            ) : (
+              <div key={it.name} className="ic-cell">{body}</div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
@@ -257,80 +184,37 @@ function Proof({ lang }: { lang: Lang }) {
 function About({ lang }: { lang: Lang }) {
   const t = ui(lang);
   return (
-    <section id="about" aria-labelledby="about-title" className="section">
-      <div className="about__row">
-        <div className="about__side">
-          <h2 id="about-title" data-reveal>{t.about.title}</h2>
-          <dl className="about__facts">
-            {t.about.facts.map((f, i) => (
-              <div key={f.label} data-reveal style={{ ["--i" as string]: i }}>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
+    <section className="section g2m" id="about" aria-labelledby="about-h">
+      <div className="wrap grid grid--top">
+        <div className="span-6">
+          <div className="section-head">
+            <h2 id="about-h">{t.about.title}</h2>
+          </div>
+          <p className="t-lead measure about__body">{t.about.body}</p>
+          <p className="t-label about__label">{t.about.recordsTitle}</p>
+          <ul className="rows">
+            {t.about.records.map((r) => (
+              <li key={r.name}>
+                <span className="rows__name">{r.name}</span>
+                <span className="rows__value tabular">{r.year}</span>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
-        <p className="about__body" data-reveal style={{ ["--i" as string]: 1 }}>{t.about.body}</p>
-      </div>
-      <div className="about__row">
-        <div aria-hidden />
-        <div className="about__records">
-          <div data-reveal>
-            <h3>{t.about.certsTitle}</h3>
-            <ul>
-              {t.about.certs.map((c) => (
-                <li key={c.name}><span>{c.name}</span><span>{c.year}</span></li>
-              ))}
-            </ul>
-          </div>
-          <div data-reveal style={{ ["--i" as string]: 1 }}>
-            <h3>{t.about.eduTitle}</h3>
-            <ul>
-              {t.about.edu.map((c) => (
-                <li key={c.name}><span>{c.name}</span><span>{c.year}</span></li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function Contact({ lang }: { lang: Lang }) {
-  const t = ui(lang);
-  return (
-    <section id="contact" aria-labelledby="contact-title" className="contact grid12">
-      <div className="contact__col">
-        <h2 id="contact-title" data-reveal>
-          <span>{t.contact.title1}</span>
-          <span>{t.contact.title2}</span>
-        </h2>
-        <ContactForm
-          email={site.email}
-          labels={{ label: t.contact.label, placeholder: t.contact.placeholder, send: t.contact.send, subject: t.contact.subject }}
-        />
-        <p className="contact__hint muted">{t.contact.hint}</p>
-        <dl className="contact__rows">
-          <div>
-            <dt>{t.contact.email}</dt>
-            <dd><a className="link" href={`mailto:${site.email}`}>{site.email}</a></dd>
-          </div>
-          <div>
-            <dt>{t.contact.github}</dt>
-            <dd><a className="link" href={site.github} target="_blank" rel="noopener noreferrer">github.com/frangaming67</a></dd>
-          </div>
-          <div>
-            <dt>{t.contact.linkedin}</dt>
-            <dd><a className="link" href={site.linkedin} target="_blank" rel="noopener noreferrer">Francisco Basigalup</a></dd>
-          </div>
-          {site.resume[lang] && (
-            <div>
-              <dt>{t.contact.resume}</dt>
-              <dd><a className="link" href={site.resume[lang]} target="_blank" rel="noopener noreferrer">{t.contact.resumeLink}</a></dd>
-            </div>
-          )}
-        </dl>
+        <figure className="about__photo span-6 start-7">
+          {/* stand-in: Francisco's own portrait goes here */}
+          <img
+            src="/assets/img/photo-f25093651-960.jpg"
+            srcSet="/assets/img/photo-f25093651-960.jpg 960w, /assets/img/photo-f25093651-1920.jpg 1920w"
+            sizes="(min-width: 640px) and (max-width: 1023px) 1920px, 960px"
+            alt={t.about.photoAlt}
+            width={960}
+            height={500}
+            loading="lazy"
+            data-source="stand-in"
+            data-subject="Mendoza city and the Andes"
+          />
+        </figure>
       </div>
     </section>
   );

@@ -40,6 +40,8 @@ export type Project = {
   /** Accent used for the project's glow and highlights. */
   accent: string;
   tagline: L;
+  /** Two lines for the home page's project chapters (main projects only). */
+  summary?: L;
   problem: L;
   solution: L;
   role: L;

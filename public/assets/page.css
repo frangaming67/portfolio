@@ -1,0 +1,60 @@
+/* Page CSS: only what sits inside a visual or a row and the kit lacks (taste-skill system.md). */
+
+/* picture-develops: the section's one photograph, on the split's right column (in-page-service.html) */
+.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit)); }
+.develop > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+@media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+
+/* the stack mosaic: the cell's name and projects stacked under its icon */
+.ic-cell__name, .ic-cell__meta { display: block; }
+
+/* about: the paragraph and the records; the photograph beside them */
+.about__body { margin: 0; }
+.about__label { margin: var(--s-7) 0 var(--s-3); }
+.about__photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 3; }
+.about__photo > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+
+/* the tablet and the phone stack the splits: the words on one screen, the picture filling the next
+   (the kit's .g2 at the tablet, .g2m on the phone) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* about keeps its split at the tablet: the words left, the photograph beside them as tall as the screen allows */
+  #about > .wrap { grid-template-rows: minmax(0, 1fr); }
+  #about > .wrap > .span-6 { grid-column: 1 / span 6; }
+  #about > .wrap > .about__photo { grid-column: 7 / span 6; align-self: stretch; aspect-ratio: auto; height: auto; margin: 0; }
+  /* how I work: the words, then the screen filling what they leave */
+  #work > .wrap { display: flex; flex-direction: column; }
+  #work .develop { flex: 1 1 0; min-height: 240px; height: auto; aspect-ratio: auto; }
+  #stack .ic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* the rows of cells share what the head leaves of the screen, so the section reads full */
+  #stack > .wrap { display: flex; flex-direction: column; }
+  #stack .ic-grid { flex: 1 1 0; grid-auto-rows: 1fr; }
+}
+@media (max-width: 639px) {
+  #work .develop { height: 100%; aspect-ratio: auto; margin: 0; }
+  #about .about__photo { aspect-ratio: auto; height: 100%; margin: 0; }
+  /* the stack mosaic: the icon beside its words, so twelve cells fit one phone screen */
+  #stack .ic-cell { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; padding: 10px; }
+  #stack .ic-tile { --tile: 32px; }
+  #stack .ic-cell__name { font-size: var(--t-small); }
+  /* the bar keeps the logo, the main button and the menu; the other language is in the footer */
+  .nav__actions > .nav__link { display: none; }
+  /* the footer's links fit their phone screen: the line under the name repeats the hero, so it goes */
+  .closing .footer__lede { display: none; }
+}
+
+/* case studies: sections grow with their text (the home page keeps one screen each) */
+main > section.section.case { height: auto; min-height: 0; }
+.case__col { display: grid; gap: var(--s-8); align-content: start; }
+.case__block h2 { font: var(--display-weight) var(--t-h3)/1.2 var(--font-display); letter-spacing: var(--display-tracking); margin: 0 0 var(--s-4); }
+.case__block > p { margin: 0; max-width: 62ch; }
+.case__team { margin: 0; max-width: 62ch; color: var(--muted); }
+.case__note { margin: var(--s-4) 0 0; }
+.case__img { display: block; width: 100%; height: auto; border-radius: var(--r-lg); background: var(--surface); }
+/* a case study's hero shows the whole screen, never a crop (some screens are small, like OTC's 1180x470) */
+.hero .hero__media > img.case__img { height: 100%; object-fit: contain; object-position: 50% 50%; background: var(--surface); }
+.case__icon { height: 100%; display: grid; place-items: center; border-radius: var(--r-lg); background: var(--surface); }
+.case__icon img { width: 160px; height: auto; }
+.case__shots { row-gap: var(--s-7); }
+.case__phone .case__img { max-height: 640px; width: auto; max-width: 100%; }
+.case__pager { display: grid; gap: var(--s-2); padding: var(--s-6); }
+@media (max-width: 1023px) { .case__phone { grid-column: span 6; } }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { site } from "./site";
 import type { Lang } from "./types";
 
-const ogImage = { url: "/opengraph-image.png", width: 1200, height: 630 };
+const ogImage = { url: "/opengraph-image.jpg", width: 1440, height: 900 };
 
 /**
  * Canonical, hreflang and share-card metadata for a page that exists in both

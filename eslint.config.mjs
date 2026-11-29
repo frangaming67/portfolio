@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party agent skills (taste-skill), not site code.
+    ".claude/**",
+    "public/assets/**",
   ]),
 ]);
 
